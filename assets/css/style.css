@@ -141,6 +141,42 @@ article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 
 .back { display: inline-block; margin-top: 30px; font-size: 14px; text-decoration: none; }
 
+/* tables */
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+article thead th {
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+article thead th:last-child { font-weight: 400; }
+article tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+article tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+article tbody td:first-child {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 13px;
+}
+
 /* footer */
 footer {
   margin-top: 40px;
