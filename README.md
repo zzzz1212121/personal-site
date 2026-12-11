@@ -45,6 +45,9 @@ cd ~/dsh-workspace/projects/personal-site
 hugo new posts/文章名.md      # 新建
 hugo server -D                # 本地预览 http://localhost:1313
 bash deploy.sh                # 发布（构建 + 推送 gh-pages）
+> **网络异常时的发布方式**：若 `git push` 报 `Connection closed by 198.18.0.22 port 22`（代理拦了 22 端口），改走 443：
+> `SITE_REPO='ssh://git@ssh.github.com:443/zzzz1212121/personal-site.git' bash deploy.sh`，main 分支用同一 URL push。
+
 ```
 
 ## 已下线：板块策略热力图（2026-11-24）
