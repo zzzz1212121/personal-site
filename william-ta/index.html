@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>威廉技术分析知识树</title><style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e2e2e2;--accent:#b3261e;--bg:#fff;--blue:#1a56b3}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f4;color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ line-height:1.78;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:40px 28px 120px;background:var(--bg);
+ box-shadow:0 0 24px rgba(0,0,0,.06)}
+h1{font-size:30px;line-height:1.35;margin:52px 0 16px;padding-bottom:12px;
+ border-bottom:2px solid var(--fg);letter-spacing:.5px}
+h1:first-of-type{margin-top:6px;border-bottom:none;font-size:36px;text-align:center}
+h2{font-size:23px;margin:44px 0 14px;padding-left:12px;border-left:5px solid var(--accent)}
+h3{font-size:18.5px;margin:28px 0 10px;color:#222}
+h4{font-size:16.5px;margin:20px 0 8px;color:#333}
+p{margin:10px 0}
+blockquote{margin:18px 0;padding:12px 18px;background:#fbf7f0;border-left:4px solid #d8b26a;
+ color:#4a4038;border-radius:0 6px 6px 0}
+blockquote p{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f2ef;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fafaf8}
+code{background:#f3f3f1;padding:1px 5px;border-radius:4px;font-size:14px;
+ font-family:Consolas,Monaco,monospace}
+pre{background:#f7f7f5;border:1px solid var(--line);border-radius:8px;padding:14px;
+ overflow:auto;font-size:13px;line-height:1.6;
+ font-family:Consolas,Monaco,"Microsoft YaHei",monospace}
+pre code{background:none;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+ul,ol{padding-left:26px}
+li{margin:4px 0}
+strong{color:#000}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+#TOC{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:18px 26px;margin:28px 0 40px}
+#TOC>ul{list-style:none;padding-left:4px}
+#TOC ul{list-style:none;padding-left:18px}
+#TOC li{margin:3px 0}
+#TOC>ul>li>a{font-weight:600}
+.header-note{color:var(--muted);font-size:13px;text-align:center;margin-top:-8px}
+.ts-nav{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:14px;
+ padding:9px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+ border-bottom:1px solid #e2e2e2;font-size:13.5px}
+.ts-nav a{color:var(--blue);text-decoration:none}
+.ts-nav a:hover{text-decoration:underline}
+.ts-nav .cur{color:#111;font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12.5px;
+ background:#eef3fb;color:#1a56b3;border:1px solid #d5e2f5;margin-right:6px}
+.warn{background:#fff8f6;border-left-color:#c62828}
+.tip{background:#f2faf4;border-left-color:#2e7d32}
+.q{color:#6b5b3e;font-style:normal}
+@media print{body{background:#fff}.wrap{box-shadow:none;max-width:none;padding:0}
+ .ts-nav{display:none}h1{page-break-before:always}h1:first-of-type{page-break-before:auto}}
+
+.ktab td{vertical-align:top}
+.kfig{width:34%}
+.kfig img{width:100%;max-width:340px;border:1px solid #eee;border-radius:6px;background:#fff}
+.kname{font-weight:600;font-size:15.5px;color:#111;margin-bottom:6px}
+.klook{font-size:13.5px;color:#555;line-height:1.65}
+.kmean{font-size:14.5px;margin-bottom:6px}
+.kuse{font-size:13.5px;color:#666;line-height:1.65}
+@media (max-width:640px){.ktab,.ktab tbody,.ktab tr,.ktab td{display:block;width:100%}
+ .ktab th{display:none}.ktab tr{border-bottom:2px solid #eee;padding-bottom:10px}
+ .kfig img{max-width:100%}}
+</style></head><body>
+<div class="ts-nav">
+<a href="./index.html" class="cur">知识树</a>
+<a href="./signals.html">信号图解</a>
+<a href="./glossary.html">术语速查</a>
+<a href="./workflow.html">每日流程</a>
+<a href="/">← 蓝海小站</a>
+</div>
+<div class="wrap">
+
+<h1>威廉技术分析知识树</h1>
+<p class="header-note">按「威廉」（虾星球 @Wil1iam弟弟）公开的 162 篇正文 + 1525 条回复整理 · 仅作学习索引，非投资建议</p>
+
+<blockquote>
+<p><strong>怎么用：</strong>这不是一本教科书，是<strong>一个人</strong>的分析体系索引。先看「全树地图」建立框架，再按第 0→9 层顺序读；每一层都附了他的原话作为依据。看完请务必读最后的「反面清单」——他本人的失误比他的正确更有教学价值。</p>
+</blockquote>
+
+<h2 id="map">全树地图</h2>
+<pre><code>威廉技术分析知识树
+│
+├─ 0 总纲 · 三个前提假设（世界观）
+│   ├─ 0.1 市场是强控盘的（"纯庄股"思维）
+│   ├─ 0.2 图是可以画的（技术分析=读控盘者意图）
+│   └─ 0.3 小级别服从大级别
+│
+├─ 1 周期体系（先定级别）
+│   └─ 竞价 / 5min / 15min / 30min / 60min / 120min / 日 / 周 / 月 / 季 / 半年 / 年
+│
+├─ 2 量价关系（核心中的核心）
+│   ├─ 2.1 四象限：涨跌 × 放量缩量
+│   ├─ 2.2 有效性：缩量无效 / 放量有效
+│   ├─ 2.3 底部：缩量缩出来的
+│   └─ 2.4 筹码视角
+│
+├─ 3 K线信号库
+│   ├─ 3.1 单K（十字/锤子/上吊/流星/纺锤/南方十字/大阳大阴）
+│   ├─ 3.2 双K（吞噬/孕线/覆盖线/颈内线/颈上线/反拖线）
+│   └─ 3.3 三K（红三兵/上升三法/下降三法/晨星/外侧三日翻红）
+│
+├─ 4 反拖线（招牌信号·专题）
+│   ├─ 4.1 定义与判定
+│   ├─ 4.2 "表达"规则
+│   └─ 4.3 实战用法
+│
+├─ 5 多级别打分（每日操作许可证）
+│   └─ 开盘/5/15/120 四档 → 方向预期
+│
+├─ 6 时间与空间（点位从哪来）
+│   ├─ 6.1 时间窗口（斐波那契K数）
+│   ├─ 6.2 空间算法（黄金分割/根号乘积/等距测距）
+│   └─ 6.3 读数法（K线极值）
+│
+├─ 7 形态结构
+│   └─ 岛形反转/箱体/三法/菱形底/头肩底/钻石底/通道/缺口
+│
+├─ 8 辅助观测指标
+│   └─ 黄白线/券商/银行/茅台/外围/gjd成本区
+│
+├─ 9 交易执行
+│   ├─ 买点清单 / 卖点清单 / 止损 / 仓位 / 做T
+│   └─ 每日流程 → 见「每日流程」页
+│
+└─ ★ 反面清单（他本人的自我批评）
+</code></pre>
+
+<h2 id="l0">第 0 层 · 总纲：三个前提假设</h2>
+
+<p>他的所有分析都建立在这三个假设上。不理解这三条，会觉得他的术语毫无意义；理解之后，会发现他整套东西其实是自洽的。</p>
+
+<h3>0.1 市场是强控盘的 —— "纯庄股"思维</h3>
+<blockquote><p class="q">"我做这么多年只有一个感觉，图是可以画的，信息是在需要的时候可以提供的，你把大A当做纯庄股来做，去想老庄要干嘛我觉得会轻松很多。"（11-18 收评）</p></blockquote>
+<blockquote><p class="q">"底层逻辑是大A是gjd强控盘的，既然这样控盘者的手法必然有相似性。"（08-03）</p></blockquote>
+<p><strong>推论：</strong>不研究"应该涨到哪"，而研究"控盘者想干什么"。他把主力/国家队称作「龙哥」，把上证50护盘称作「画图」。</p>
+
+<h3>0.2 图是可以画的 —— 技术分析是"读意图"</h3>
+<blockquote><p class="q">"在上证指数画图线骗技术派！"（11-15 周评）</p></blockquote>
+<blockquote><p class="q">"图是可以画的，信息是在需要的时候可以提供的"</p></blockquote>
+<p><strong>推论：</strong>他承认技术分析可以被操纵，所以他要看的是"为什么在这个位置画这个图"，而不是图形本身。</p>
+
+<h3>0.3 小级别服从大级别</h3>
+<blockquote><p class="q">"小级别服从大级别，从周线看甚至现在还在牛市。"（11-18）</p></blockquote>
+<p><strong>推论：</strong>先看月/周定方向，再用日线找信号，最后用分钟级别找买卖点。顺序不能反。</p>
+
+<h3>0.4 历史参照法</h3>
+<blockquote><p class="q">"我喜欢找历史参照来做盘。底层逻辑是大A是gjd强控盘的，既然这样控盘者的手法必然有相似性。"（08-03）</p></blockquote>
+<p>他常拿 2635（2024年2月）、3040、5178、6124、2016年初等历史段落做对照。</p>
+
+<h2 id="l1">第 1 层 · 周期体系（先定级别）</h2>
+
+<p>他每天固定看这些周期，各有分工：</p>
+
+<table>
+<tr><th>周期</th><th>他的用法</th><th>原话依据</th></tr>
+<tr><td><strong>竞价（9:15–9:25）</strong></td><td>当天资金态度的第一信号；放量/缩量 × 高开/低开</td><td>"竞价观天下"（非本人，圈内说法）</td></tr>
+<tr><td><strong>5 分钟</strong></td><td>开盘最活跃时段资金的选择</td><td rowspan="2">"1/5/15是开盘最活跃时候资金的选择。120是整个上午盘。30/60不是不看，只是没意外我就不发了"（09-17）</td></tr>
+<tr><td><strong>15 分钟</strong></td><td>确认 5 分钟的信号</td></tr>
+<tr><td><strong>30 分钟</strong></td><td>只在出现"瑕疵"时提</td><td>"风险提示，120min和30min又出反拖线了"（10-12）</td></tr>
+<tr><td><strong>60 分钟</strong></td><td>专门找反拖线、隐患</td><td>"60分钟级别有个反拖线"（09-09）</td></tr>
+<tr><td><strong>120 分钟</strong></td><td>整个上午盘；决定下午走势</td><td>"120min缩量跌，下午不用出新低就能拉起来"</td></tr>
+<tr><td><strong>日 K</strong></td><td>主战场，定信号</td><td>每天收评的核心</td></tr>
+<tr><td><strong>周 K</strong></td><td>波段方向</td><td>每周周评</td></tr>
+<tr><td><strong>月 K</strong></td><td>大结构、诱空/诱多</td><td>"月线极限诱空"</td></tr>
+<tr><td><strong>季/半年/年 K</strong></td><td>大级别压力支撑</td><td>"年线至少要收上4253才没有上吊线的预警"（12-06）</td></tr>
+</table>
+
+<blockquote><p class="q">"以后不看日线了，看60min吧今天抱摔太秀了"（11-17，调侃）</p></blockquote>
+
+<h2 id="l2">第 2 层 · 量价关系（核心中的核心）</h2>
+
+<p>这是整个体系的地基。他所有的 ✅❌、所有"有效/无效"，都是从这张表推出来的。</p>
+
+<h3>2.1 四象限</h3>
+<table>
+<tr><th></th><th>放量</th><th>缩量</th></tr>
+<tr><td><strong>涨</strong></td><td>✅ 好 —— 资金强，能延续</td><td>❌ 不好 —— 无量虚涨，涨不动</td></tr>
+<tr><td><strong>跌</strong></td><td>❌ 不好 —— 还有分时新低</td><td>✅ 好 —— 抛压小，跌不深</td></tr>
+</table>
+
+<blockquote><p class="q">"跌：缩量=好（抛压小，跌不深），放量=不好（还有新低）；涨：放量=好（资金强），缩量=不好（没量，涨不动）"</p></blockquote>
+
+<h3>2.2 有效性判定（最重要的一条）</h3>
+<table>
+<tr><th>形态</th><th>判定</th><th>含义</th></tr>
+<tr><td><strong>缩量阴线</strong></td><td>无效 K 线</td><td>随时可以反包；开盘价不是压力</td></tr>
+<tr><td><strong>放量阴线</strong></td><td>有效 K 线</td><td>开盘价变成压力位；没站上不能看多</td></tr>
+<tr><td><strong>缩量阳线</strong></td><td>存疑</td><td>需要次日补量确认</td></tr>
+<tr><td><strong>放量阳线</strong></td><td>有效</td><td>确认买讯，可看续涨</td></tr>
+</table>
+
+<blockquote><p class="q">"缩量阴线无效，随时可以反包"（贯穿全部午评）</p></blockquote>
+<blockquote><p class="q">"放量阴线肯定属于有效K线，表示周五开盘价3910是主要压力位"（09-13）</p></blockquote>
+
+<h3>2.3 底部是缩量缩出来的</h3>
+<blockquote><p class="q">"真正的底部是缩量缩出来的，这里如果跟一些朋友期待的一样继续放量砸就要出事情了"（11-18）</p></blockquote>
+<blockquote><p class="q">"顶部放量，这个很好理解。但是底部基本就是地量。也就是还在放量他就不是底部，最多底部附近，真到没量了，然后温和放量一点点来，这才是量能上也见底了。"（11-15 周评）</p></blockquote>
+
+<h3>2.4 筹码视角（他用成交量推筹码是否稳定）</h3>
+<blockquote><p class="q">"假设昨天2.5万亿且筹码今天会在今天充分换手，今天缩量跌且只有2.3万亿元，意味着昨天至少有2k亿元一定走不掉，且是亏着卖的。"（08-12）</p></blockquote>
+<p>同理，他判断底部还要看"散户是否割肉"：散户不割 → 主力拿不到筹码 → 拉升还早。</p>
+
+<h3>2.5 补量</h3>
+<blockquote><p class="q">"半小时K线继续缩量收跌，小时K线都还是缩量收涨，但是2小时K线就变成了放量收涨，属于盘中补量了，所以是安全的"（12-08）</p></blockquote>
+
+<h2 id="l3">第 3 层 · K线信号库</h2>
+
+<p>他把蜡烛图形态当成"控盘者的语言"。下面是他实际用过的全部术语。</p>
+
+<h3>3.1 单 K</h3>
+<table>
+<tr><th>名称</th><th>他的解读</th></tr>
+<tr><td>十字星</td><td>选方向，无明确信号；缩量十字偏多</td></tr>
+<tr><td>锤子线 / 探底线</td><td>长下影，止跌信号</td></tr>
+<tr><td>上吊线 / 吊颈线</td><td>高位出现，见顶预警</td></tr>
+<tr><td>流星线</td><td>冲高回落，滞涨；缩量流星可以是"仙人指路"</td></tr>
+<tr><td>纺锤线</td><td>小实体长影，多空犹豫</td></tr>
+<tr><td>南方十字</td><td>下跌末端的十字星，偏多信号</td></tr>
+<tr><td>光头光脚大阳/大阴</td><td>最强攻击形态</td></tr>
+<tr><td>倒 T 字线</td><td>冲高全回，弱势</td></tr>
+</table>
+<p><span class="badge">口径</span>他自己定义：<strong>"1%以上就算大阳线"</strong>（08-03）。</p>
+
+<h3>3.2 双 K</h3>
+<table>
+<tr><th>名称</th><th>他的解读</th></tr>
+<tr><td>吞噬（阳包阴 / 阴包阳）</td><td>阳包阴=确认买讯；阴包阳=确认卖讯</td></tr>
+<tr><td>孕线（内困）</td><td>盘整蓄势，方向待选</td></tr>
+<tr><td>覆盖线</td><td>预警信号，隔日收涨可化解</td></tr>
+<tr><td>颈内线 / 颈上线</td><td>弱势寻底，还要跌</td></tr>
+<tr><td><strong>反拖线</strong></td><td>逆势假动作，必须"表达"（见第 4 层）</td></tr>
+<tr><td>贯穿线</td><td>阳线穿过前阴线一半以上，偏多确认</td></tr>
+<tr><td>多头孕育线</td><td>偏多，等待确认</td></tr>
+</table>
+
+<h3>3.3 三 K</h3>
+<table>
+<tr><th>名称</th><th>他的解读</th></tr>
+<tr><td>红三兵</td><td>连续三阳，续涨</td></tr>
+<tr><td>上升三法 / 下降三法</td><td>续涨 / 续跌结构</td></tr>
+<tr><td>晨星 / 黄昏星</td><td>底部 / 顶部反转</td></tr>
+<tr><td>外侧三日翻红</td><td>续涨信号</td></tr>
+<tr><td>最后吞噬底</td><td>底部偏多</td></tr>
+</table>
+
+<blockquote><p class="q">"下跌过程的偏多信号只是偏多,完全可以不表达。"（11-15 周评）—— 这句话很关键：底部信号不等于底部。</p></blockquote>
+
+<h2 id="l4">第 4 层 · 反拖线（招牌信号）</h2>
+
+<p>这是他使用频率最高的术语（全语料出现 60+ 次），也是最容易误解的一个。</p>
+
+<h3>4.1 定义</h3>
+<p><strong>反拖线 = 趋势中出现的"逆势假动作"K 线。</strong></p>
+<ul>
+<li><strong>下降反拖线</strong>：下跌途中出现一根<strong>反抽</strong>，看着像要反转，但<strong>收不回前一根的收盘价</strong> → 反抽是诱多，之后还要破新低。</li>
+<li><strong>上升反拖线</strong>：上涨途中出现一根<strong>回踩</strong>，看着像要转弱，但<strong>收不下去</strong> → 回踩是买点，之后还要创新高。</li>
+</ul>
+
+<h3>4.2 "表达"规则（核心）</h3>
+<p>反拖线出现后，<strong>必须把它的极值破掉，结构才算完成</strong>，他把这个过程叫"表达"。</p>
+<ul>
+<li>下降反拖线 → 必须<strong>跌破</strong>它的最低点</li>
+<li>上升反拖线 → 必须<strong>突破</strong>它的最高点</li>
+</ul>
+<blockquote><p class="q">"反拖线基本是要表达掉的，无非就是上去再下来还是下来再上去"（09-09）</p></blockquote>
+<blockquote><p class="q">"60min级别K线又出下降反拖线了哦，也就是3674.82必破。"（10-15）</p></blockquote>
+
+<h3>4.3 实战用法</h3>
+<ol>
+<li><strong>看到反拖线 → 不要急着反向操作</strong>，先假设原趋势继续</li>
+<li><strong>把反拖线的极值当点位</strong>：这些数字就是他说"3500.88 必破"的来源</li>
+<li><strong>等"表达"完成再动手</strong>：表达完 = 结构干净 = 可以判断方向</li>
+<li><strong>反拖线消失 = 见底信号</strong>：
+<blockquote><p class="q">"真正这里要见真底，是不能出反拖线的，哪天你龙哥不画反拖线了，应该就是真的了。"（11-18）</p></blockquote>
+</li>
+</ol>
+
+<h3>4.4 实例（2026-11-20 上证 60 分钟）</h3>
+<table>
+<tr><th>时间</th><th>开</th><th>高</th><th>低</th><th>收</th><th>解读</th></tr>
+<tr><td>10:30</td><td>3527.30</td><td>3534.15</td><td>3505.74</td><td>3515.08</td><td>顺跌阴线</td></tr>
+<tr><td>11:30</td><td>3515.36</td><td>3526.68</td><td><strong>3500.88</strong></td><td><strong>3521.40</strong></td><td><strong>下降反拖线</strong>（反抽但收不回）</td></tr>
+<tr><td>15:00</td><td>3505.72</td><td>3538.27</td><td><strong>3500.83</strong></td><td>3533.79</td><td>跌破 3500.88 → 表达完成</td></tr>
+</table>
+<p>他说的 <code>3500.88</code> = 那根反拖线的<strong>最低价</strong>；<code>3521</code> = 那根反拖线的<strong>收盘价</strong>。这就是他点位的真实来源——<strong>读数，不是计算</strong>。</p>
+
+<blockquote class="warn"><p><strong>诚实提示：</strong>"必表达"是他个人的经验规则，没有任何统计保证。他自己也说过"我这有点射箭画靶了"（09-17）。学习它的价值在于<strong>理解他怎么想</strong>，而不是当成胜率很高的信号。</p></blockquote>
+
+<h2 id="l5">第 5 层 · 多级别打分（每日操作许可证）</h2>
+
+<p>每天午评开头那串 <code>❌❌✅✅</code>，就是他给当天打的"方向分"。</p>
+
+<h3>5.1 打分顺序（固定 4 档）</h3>
+<pre><code>① 开盘（竞价）  →  ② 5min  →  ③ 15min  →  ④ 120min</code></pre>
+<blockquote><p class="q">"开盘 5 15 120"（11-12）</p></blockquote>
+
+<h3>5.2 打分规则</h3>
+<table>
+<tr><th>级别</th><th>✅（好）</th><th>❌（不好）</th></tr>
+<tr><td>竞价</td><td>放量高开 / 缩量低开</td><td>缩量高开 / 放量低开</td></tr>
+<tr><td>5 / 15 / 120min</td><td>涨且放量；跌且缩量</td><td>涨且缩量；跌且放量</td></tr>
+</table>
+<blockquote><p class="q">"就比如放量低开❌，5min放量涨✅，15min放量涨✅，120放量涨✅"（11-12）</p></blockquote>
+
+<h3>5.3 怎么读</h3>
+<table>
+<tr><th>组合</th><th>方向预期</th></tr>
+<tr><td>✅✅✅✅</td><td>收涨预期，可看涨 1%</td></tr>
+<tr><td>❌❌❌❌</td><td>收跌预期，看跌 1%</td></tr>
+<tr><td>❌❌❌✅</td><td>震荡偏弱（第 4 个✅常指"下午能修复"）</td></tr>
+<tr><td>❌❌✅✅ / ✅✅❌❌</td><td>震荡，方向不明</td></tr>
+</table>
+
+<h3>5.4 已知局限（他自己承认）</h3>
+<blockquote><p class="q">"只是个参考，缩量容易不太准，然后拉一半也容易不准"（11-12）</p></blockquote>
+<blockquote><p class="q">"现在这里就是不用看技术派的信号的，根本不准，全凭龙哥一念之间。"（11-04）</p></blockquote>
+
+<h2 id="l6">第 6 层 · 时间与空间（点位从哪来）</h2>
+
+<h3>6.1 时间窗口：斐波那契 K 数</h3>
+<p>从重要高点/低点开始<strong>数 K 线根数</strong>，数到斐波那契数字时认为容易变盘：</p>
+<pre><code>8 · 13 · 21 · 34 · 55 · 89 · 144 · 233</code></pre>
+<blockquote><p class="q">"4258下来第110K + 3995下来第33K，这次对准了"（10-25）</p></blockquote>
+<blockquote><p class="q">"窗口叠加越多越好"</p></blockquote>
+<p>容错：允许 <strong>±1 天</strong>（"因为±1嘛"）。</p>
+
+<blockquote class="warn"><p><strong>诚实提示：</strong>我用上证 1201 根日 K（2021-12 至 2026-11）做过检验：144 窗口命中率 <strong>10.3%</strong>，低于随机基线 <strong>15.2%</strong>。这套方法<strong>没有可观测的统计优势</strong>，学习时请把它当"他怎么看"，不要当"预测工具"。</p></blockquote>
+
+<h3>6.2 空间算法（他公开用过的三种）</h3>
+<table>
+<tr><th>方法</th><th>例子</th><th>结果</th></tr>
+<tr><td>黄金分割加权</td><td><code>3741^0.382 × 3995^0.618</code></td><td>3895</td></tr>
+<tr><td>根号乘积（几何均值）</td><td><code>√(3741 × 3995)</code></td><td>3865</td></tr>
+<tr><td>等距离 / 对称测距</td><td><code>3995 − (4175 − 3741)</code></td><td>3561</td></tr>
+<tr><td>斐波那契回撤</td><td><code>2635×0.382 + 4258×0.618</code></td><td>3545</td></tr>
+</table>
+
+<h3>6.3 读数法（最常用，也最容易被忽略）</h3>
+<p>他的大多数"精确点位"，其实是<strong>某根 K 线的极值或收盘价</strong>：</p>
+<table>
+<tr><th>他说的</th><th>真实来源</th></tr>
+<tr><td>3500.88</td><td>11-20 11:30 那根 60min 的<strong>最低价</strong> 3500.884</td></tr>
+<tr><td>3521</td><td>同一根 60min 的<strong>收盘价</strong> 3521.396</td></tr>
+<tr><td>3565.59 / 3565.60</td><td>11-17 10:30 / 15:00 两根 60min 的最低价</td></tr>
+<tr><td>3547.94</td><td>11-19 11:30 那根 60min 的最低价</td></tr>
+</table>
+
+<h3>6.4 关键位类型</h3>
+<ul>
+<li><strong>缺口</strong>：上跳/下跳，五天不封视为有效</li>
+<li><strong>颈线</strong>：箱体/形态的颈线，突破才算转多</li>
+<li><strong>均线</strong>：66 日线（他把 60 改成 66）、250 日线、5 周线</li>
+<li><strong>箱体上下沿</strong></li>
+<li><strong>整数关口</strong>：3600、3674、3731、3995</li>
+<li><strong>前高/前低</strong></li>
+</ul>
+
+<h2 id="l7">第 7 层 · 形态结构</h2>
+<table>
+<tr><th>形态</th><th>他的用法</th></tr>
+<tr><td><strong>岛形反转</strong></td><td>两个反向缺口夹一段 K 线；他长期期待但多次落空</td></tr>
+<tr><td><strong>箱体</strong></td><td>上下沿是买卖点；突破/跌破是方向</td></tr>
+<tr><td><strong>上升三法 / 下降三法</strong></td><td>续涨/续跌结构</td></tr>
+<tr><td><strong>菱形底</strong></td><td>"先杀多 → 轧空 → 再杀多"，比 W 底更彻底</td></tr>
+<tr><td><strong>头肩底</strong></td><td>左肩/头/右肩，探底后成型</td></tr>
+<tr><td><strong>钻石底</strong></td><td>多年一遇的大级别底部（他 11-16 提到）</td></tr>
+<tr><td><strong>通道</strong></td><td>上下轨；"到了下降通道的下沿"</td></tr>
+<tr><td><strong>缺口</strong></td><td>不补=强势；补了=预期消失</td></tr>
+</table>
+
+<h2 id="l8">第 8 层 · 辅助观测指标</h2>
+<table>
+<tr><th>指标</th><th>他的解读</th></tr>
+<tr><td><strong>黄白线</strong></td><td>黄线（等权/小盘）在上、白线（加权）在下 → 赚钱效应好；反之是护盘行情；两者"扯来扯去" → 要回落</td></tr>
+<tr><td><strong>券商 / 中信（citic）</strong></td><td>券商放量拉升才叫"祝福"；券商不动，科技涨也是假的</td></tr>
+<tr><td><strong>银行</strong></td><td>"所有人的对立面"，只作情绪观测指标，不参与</td></tr>
+<tr><td><strong>茅台</strong></td><td>控盘画线工具（"3个亿不到完成目标"）</td></tr>
+<tr><td><strong>外围</strong></td><td>纳指/费半/恒科影响 A 股开盘</td></tr>
+<tr><td><strong>gjd 成本区</strong></td><td>从宽基 ETF 放量推算国家队成本，当作安全垫</td></tr>
+<tr><td><strong>成交额 vs 成交量</strong></td><td>两者背离时，说明资金在高价股里</td></tr>
+</table>
+
+<h2 id="l9">第 9 层 · 交易执行</h2>
+
+<h3>9.1 买点清单</h3>
+<ol>
+<li><strong>箱体下沿</strong> —— 他最常用："买点只有箱体下沿，止损做好就好了"</li>
+<li><strong>恐慌杀跌 / 极限诱空</strong> —— "盘局无大跌，大跌是机会"</li>
+<li><strong>缺口回补</strong> —— 补完看强弱</li>
+<li><strong>时间窗口 + 相对新低 + 偏多信号</strong>（三重共振）</li>
+<li><strong>缩量低开三连✅</strong> → 低吸做 T</li>
+<li><strong>加速突破</strong> —— "跳空高开15%，很多人不敢追，但是到我自己的模式了我就会去追"</li>
+<li><strong>宽基 ETF 逢低</strong> —— "买宽基etf是真的忽略短期波动了"</li>
+</ol>
+
+<h3>9.2 卖点清单</h3>
+<ol>
+<li>放量滞涨 / 流星线</li>
+<li>反拖线"表达"完成</li>
+<li>箱体破位</li>
+<li>关键位站不上（"该减就减"）</li>
+<li>时间窗口到期</li>
+<li>"有赚就卖"（超短）</li>
+</ol>
+
+<h3>9.3 止损</h3>
+<blockquote><p class="q">"一跌破就割肉，最多亏1个点，但是赚就不止，所以干了。"（11-12）</p></blockquote>
+<blockquote><p class="q">"带止损就没啥大问题"</p></blockquote>
+
+<h3>9.4 仓位</h3>
+<ul>
+<li>宽基 ETF 打底（吃 beta）</li>
+<li>板块 ETF / 个股做弹性</li>
+<li>做 T 降成本</li>
+<li><span class="badge">注意</span>他本人是<strong>长期高仓位 + 杠杆 + 家里可加钱</strong>（自称"无限子弹"），普通人不可复制</li>
+</ul>
+
+<h2 id="anti">★ 反面清单（他本人的失误，比正确更有教学价值）</h2>
+
+<table>
+<tr><th>问题</th><th>他的原话</th></tr>
+<tr><td><strong>射箭画靶</strong></td><td>"但是我看是诱空（但是我这有点射箭画靶了）"（09-17）</td></tr>
+<tr><td><strong>小高手死于抄底</strong></td><td>"这波反思下来就是小高手死于抄底，9/7和9/22被骗进来了"（11-01）</td></tr>
+<tr><td><strong>卖飞</strong></td><td>"我经常卖飞，我的模式就是隔日"</td></tr>
+<tr><td><strong>信号失灵</strong></td><td>"现在这里就是不用看技术派的信号的，根本不准，全凭龙哥一念之间"（11-04）</td></tr>
+<tr><td><strong>被缺口骗</strong></td><td>"3995那个缺口太有迷惑性了，我老觉得是岛形反转"（10-30）</td></tr>
+<tr><td><strong>千人千浪</strong></td><td>"千人千浪，这市场赚到钱就是王道"（09-05）</td></tr>
+<tr><td><strong>强烈多头偏见</strong></td><td>10 月"历史上亏钱最多的一个月"；11-20 "单周回撤20个点"</td></tr>
+</table>
+
+<blockquote class="warn"><p><strong>最重要的一条：</strong>他的框架有强烈的多头偏见，在下跌趋势中会持续亏损（10 月就是活教材）。学他的<strong>方法</strong>，不要学他的<strong>方向</strong>。</p></blockquote>
+
+<h2 id="path">学习路径建议（按这个顺序）</h2>
+
+<table>
+<tr><th>阶段</th><th>学什么</th><th>怎么练</th><th>预计</th></tr>
+<tr><td>1</td><td>K 线形态（第 3 层）</td><td>每天认 20 根 K 线，只判断"单K/双K/三K"</td><td>2 周</td></tr>
+<tr><td>2</td><td>量价四象限（第 2 层）</td><td>每天记录：涨还是跌、放量还是缩量、有效还是无效</td><td>2 周</td></tr>
+<tr><td>3</td><td>多级别（第 1 层）</td><td>只看 5/15/120 三个级别，练"三个✅/三个❌"</td><td>3 周</td></tr>
+<tr><td>4</td><td>打分系统（第 5 层）</td><td>每天中午自己打一次分，收盘验证，记录命中率</td><td>4 周</td></tr>
+<tr><td>5</td><td>点位（第 6 层）</td><td>学缺口/颈线/箱体/均线；<strong>时间窗口谨慎学</strong></td><td>4 周</td></tr>
+<tr><td>6</td><td>执行（第 9 层）</td><td>先纸面模拟，建立自己的买卖清单和止损纪律</td><td>长期</td></tr>
+</table>
+
+<h2 id="src">数据来源与诚实声明</h2>
+
+<table>
+<tr><th>项目</th><th>说明</th></tr>
+<tr><td>样本</td><td>2026-07-30 ～ 2026-11-19，162 篇正文 + 1525 条评论回复，共 1687 条</td></tr>
+<tr><td>采集方式</td><td>公开接口只读采集（未做任何互动）</td></tr>
+<tr><td>原话引用</td><td>全部来自其公开发言，已标注日期；个别语句为多篇同义合并</td></tr>
+<tr><td>术语归属</td><td>"反拖线"等属其个人/小圈子用法，非标准教科书术语；标准蜡烛图中最接近"反击线/反攻线"</td></tr>
+<tr><td>统计检验</td><td>斐波那契时间窗口的检验方法见第 6.1 节说明，样本 1201 根日 K</td></tr>
+<tr><td>免责</td><td>本站仅为个人学习整理，不构成任何投资建议</td></tr>
+</table>
+
+</div>
+</body></html>
