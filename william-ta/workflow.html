@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日判读流程</title><style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e2e2e2;--accent:#b3261e;--bg:#fff;--blue:#1a56b3}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f4;color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ line-height:1.78;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:40px 28px 120px;background:var(--bg);
+ box-shadow:0 0 24px rgba(0,0,0,.06)}
+h1{font-size:30px;line-height:1.35;margin:52px 0 16px;padding-bottom:12px;
+ border-bottom:2px solid var(--fg);letter-spacing:.5px}
+h1:first-of-type{margin-top:6px;border-bottom:none;font-size:36px;text-align:center}
+h2{font-size:23px;margin:44px 0 14px;padding-left:12px;border-left:5px solid var(--accent)}
+h3{font-size:18.5px;margin:28px 0 10px;color:#222}
+h4{font-size:16.5px;margin:20px 0 8px;color:#333}
+p{margin:10px 0}
+blockquote{margin:18px 0;padding:12px 18px;background:#fbf7f0;border-left:4px solid #d8b26a;
+ color:#4a4038;border-radius:0 6px 6px 0}
+blockquote p{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f2ef;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fafaf8}
+code{background:#f3f3f1;padding:1px 5px;border-radius:4px;font-size:14px;
+ font-family:Consolas,Monaco,monospace}
+pre{background:#f7f7f5;border:1px solid var(--line);border-radius:8px;padding:14px;
+ overflow:auto;font-size:13px;line-height:1.6;
+ font-family:Consolas,Monaco,"Microsoft YaHei",monospace}
+pre code{background:none;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+ul,ol{padding-left:26px}
+li{margin:4px 0}
+strong{color:#000}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+#TOC{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:18px 26px;margin:28px 0 40px}
+#TOC>ul{list-style:none;padding-left:4px}
+#TOC ul{list-style:none;padding-left:18px}
+#TOC li{margin:3px 0}
+#TOC>ul>li>a{font-weight:600}
+.header-note{color:var(--muted);font-size:13px;text-align:center;margin-top:-8px}
+.ts-nav{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:14px;
+ padding:9px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+ border-bottom:1px solid #e2e2e2;font-size:13.5px}
+.ts-nav a{color:var(--blue);text-decoration:none}
+.ts-nav a:hover{text-decoration:underline}
+.ts-nav .cur{color:#111;font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12.5px;
+ background:#eef3fb;color:#1a56b3;border:1px solid #d5e2f5;margin-right:6px}
+.warn{background:#fff8f6;border-left-color:#c62828}
+.tip{background:#f2faf4;border-left-color:#2e7d32}
+.q{color:#6b5b3e;font-style:normal}
+@media print{body{background:#fff}.wrap{box-shadow:none;max-width:none;padding:0}
+ .ts-nav{display:none}h1{page-break-before:always}h1:first-of-type{page-break-before:auto}}
+
+.ktab td{vertical-align:top}
+.kfig{width:34%}
+.kfig img{width:100%;max-width:340px;border:1px solid #eee;border-radius:6px;background:#fff}
+.kname{font-weight:600;font-size:15.5px;color:#111;margin-bottom:6px}
+.klook{font-size:13.5px;color:#555;line-height:1.65}
+.kmean{font-size:14.5px;margin-bottom:6px}
+.kuse{font-size:13.5px;color:#666;line-height:1.65}
+@media (max-width:640px){.ktab,.ktab tbody,.ktab tr,.ktab td{display:block;width:100%}
+ .ktab th{display:none}.ktab tr{border-bottom:2px solid #eee;padding-bottom:10px}
+ .kfig img{max-width:100%}}
+</style></head><body>
+<div class="ts-nav">
+<a href="./index.html">知识树</a>
+<a href="./signals.html">信号图解</a>
+<a href="./glossary.html">术语速查</a>
+<a href="./workflow.html" class="cur">每日流程</a>
+<a href="/">← 蓝海小站</a>
+</div>
+<div class="wrap">
+
+<h1>每日判读流程</h1>
+<p class="header-note">把他每天做的事拆成 7 步 · 可直接打印对照使用</p>
+
+<blockquote><p>他固定的节奏：<strong>盘前定方向 → 竞价打分 → 上午盘打分 → 12:00 午评 → 收盘判信号 → 执行 → 周末复盘</strong>。下面每步都给了"看什么"和"输出什么"。</p></blockquote>
+
+<h2>第 1 步 · 盘前（07:00–09:15）</h2>
+<table>
+<tr><th>看什么</th><th>要点</th></tr>
+<tr><td>周 / 月 / 季 / 年 K</td><td>大结构方向；关键线（十年颈线、下降压力线、箱体下沿）</td></tr>
+<tr><td>量能</td><td>缩量阴线=无效可反包；放量阴线=有效压力</td></tr>
+<tr><td>时间窗口</td><td>斐波那契 K 数是否临近（8/13/21/34/55/89/144）</td></tr>
+<tr><td>外围</td><td>纳指 / 费半 / 恒科</td></tr>
+</table>
+<p><strong>输出：</strong>今天做多还是防守？关键支撑/压力在哪？处在哪个时间窗口？</p>
+
+<h2>第 2 步 · 竞价打分（09:15–09:25）</h2>
+<table>
+<tr><th>形态</th><th>打分</th><th>含义</th></tr>
+<tr><td>放量高开</td><td>✅</td><td>资金强</td></tr>
+<tr><td>缩量高开</td><td>❌</td><td>无量虚高</td></tr>
+<tr><td>缩量低开</td><td>✅</td><td>跌不深，容易修复</td></tr>
+<tr><td>放量低开</td><td>❌</td><td>还有分时新低；但若判断"转折向上"反而是买点</td></tr>
+</table>
+<p><strong>输出：</strong>给今天定性 —— 好 / 不好，决定要不要出手。</p>
+
+<h2>第 3 步 · 上午盘打分（09:30–11:30）</h2>
+<table>
+<tr><th>方向</th><th>缩量</th><th>放量</th></tr>
+<tr><td>跌</td><td>✅ 抛压小，跌不深</td><td>❌ 还有新低</td></tr>
+<tr><td>涨</td><td>❌ 没量，涨不动</td><td>✅ 资金强，能延续</td></tr>
+</table>
+<ul>
+<li>5min、15min 各打一分</li>
+<li>30 / 60min：只在出现"瑕疵"（反拖线）时看</li>
+<li>120min：决定下午 —— 缩量跌 → 下午不出新低就能拉；放量涨 → 下午还有新高</li>
+</ul>
+<p><strong>输出：</strong>四个符号（开盘/5/15/120）→ 方向预期。</p>
+
+<h2>第 4 步 · 午评（12:00）</h2>
+<ul>
+<li>结论：震荡 / 偏强 / 偏弱 / 涨 1% / 跌 1%</li>
+<li>关键点位：支撑、压力、缺口、昨日实体一半、开盘价</li>
+<li>下午预案 A/B：例如"补缺口→回踩 3865；不补→岛形反转预期"</li>
+<li>辅助：外围、黄白线、券商（中信+东财成交额）、银行</li>
+</ul>
+
+<h2>第 5 步 · 收盘判信号（15:00）</h2>
+<table>
+<tr><th>层级</th><th>内容</th></tr>
+<tr><td>单 K</td><td>十字星 / 锤子 / 上吊 / 流星 / 纺锤 / 大阴大阳 / 南方十字</td></tr>
+<tr><td>双 K</td><td>吞噬 / 孕线 / 覆盖线 / 颈内线 / 颈上线 / <strong>反拖线</strong></td></tr>
+<tr><td>三 K</td><td>红三兵 / 上升三法 / 晨星 / 外侧三日翻红 / 下降三法</td></tr>
+<tr><td>结构</td><td>缺口、岛形反转、钻石底、箱体、通道</td></tr>
+</table>
+<p><strong>输出：</strong>偏多 / 偏空 / 中继 / 无信号 → 推演明日路径。</p>
+
+<h2>第 6 步 · 执行</h2>
+<table>
+<tr><th>环节</th><th>清单</th></tr>
+<tr><td><strong>买点</strong></td><td>箱体下沿 ｜ 恐慌杀跌低吸 ｜ 缺口回补 ｜ 时间窗口+相对新低+偏多信号 ｜ 缩量低开三✅ ｜ 加速突破</td></tr>
+<tr><td><strong>卖点</strong></td><td>放量滞涨/流星 ｜ 反拖线表达 ｜ 箱体破位 ｜ 关键位站不上 ｜ 时间窗口到期</td></tr>
+<tr><td><strong>止损</strong></td><td>箱体下沿 / 关键位有效跌破 → 最多亏 1–2 个点，不幻想、不补仓摊薄</td></tr>
+<tr><td><strong>仓位</strong></td><td>宽基 ETF 打底 + 板块 ETF/个股做弹性 + 做 T 降成本</td></tr>
+</table>
+
+<h2>第 7 步 · 周末复盘</h2>
+<ul>
+<li>把周 / 月 / 季 / 半年 K 重新画一遍：大结构有没有变？关键位是否移动？</li>
+<li>核对本周：哪些点位兑现了？哪些信号没"表达"？时间窗口对没对上？</li>
+<li>修正下一周预案：支撑 / 压力 / 时间窗口 / 仓位，写成"剧本"</li>
+</ul>
+
+<hr>
+
+<h2 id="card">一页速查卡（可打印）</h2>
+
+<pre><code>【威廉判读速查卡】
+
+■ 四象限
+  涨+放量=✅    涨+缩量=❌
+  跌+缩量=✅    跌+放量=❌
+
+■ 有效性
+  缩量阴线 = 无效，可反包
+  放量阴线 = 有效，开盘价成压力
+
+■ 每日打分（顺序固定）
+  开盘 → 5min → 15min → 120min
+  几个✅偏多，几个❌偏空
+
+■ 反拖线
+  下降反拖线：反抽收不回 → 还要破新低
+  上升反拖线：回踩收不下去 → 还要创新高
+  "表达" = 必须破掉它的极值
+
+■ 买点
+  箱体下沿 / 恐慌杀跌 / 缺口回补 /
+  时间窗口+新低+偏多信号 / 缩量低开三✅ / 加速突破
+
+■ 卖点
+  放量滞涨 / 反拖线表达 / 箱体破位 /
+  关键位站不上 / 时间窗口到期
+
+■ 止损
+  关键位有效跌破 → 最多亏 1-2 个点
+
+■ 三个提醒
+  1. 他强烈看多，别抄方向
+  2. 时间窗口无统计优势
+  3. 他仓位/杠杆普通人不可复制
+</code></pre>
+
+<h2>常见误读对照</h2>
+<table>
+<tr><th>容易误解</th><th>正确理解</th></tr>
+<tr><td>"❌❌❌✅"=看空</td><td>通常指"上午弱、下午有修复机会"，是震荡偏弱</td></tr>
+<tr><td>"反拖线"是反转信号</td><td>恰恰相反，是"趋势中继"的陷阱</td></tr>
+<tr><td>"表达"是预测</td><td>是"结构完成"的判定，不是预测</td></tr>
+<tr><td>"时间窗口"能预测变盘</td><td>统计上不成立，只是他的习惯</td></tr>
+<tr><td>"缩量=好"永远成立</td><td>只在"跌"的时候成立；涨时缩量是坏事</td></tr>
+</table>
+
+</div>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K线信号图解</title><style>
+:root{--fg:#1a1a1a;--muted:#666;--line:#e2e2e2;--accent:#b3261e;--bg:#fff;--blue:#1a56b3}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f4;color:var(--fg);
+ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ line-height:1.78;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:40px 28px 120px;background:var(--bg);
+ box-shadow:0 0 24px rgba(0,0,0,.06)}
+h1{font-size:30px;line-height:1.35;margin:52px 0 16px;padding-bottom:12px;
+ border-bottom:2px solid var(--fg);letter-spacing:.5px}
+h1:first-of-type{margin-top:6px;border-bottom:none;font-size:36px;text-align:center}
+h2{font-size:23px;margin:44px 0 14px;padding-left:12px;border-left:5px solid var(--accent)}
+h3{font-size:18.5px;margin:28px 0 10px;color:#222}
+h4{font-size:16.5px;margin:20px 0 8px;color:#333}
+p{margin:10px 0}
+blockquote{margin:18px 0;padding:12px 18px;background:#fbf7f0;border-left:4px solid #d8b26a;
+ color:#4a4038;border-radius:0 6px 6px 0}
+blockquote p{margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f2ef;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fafaf8}
+code{background:#f3f3f1;padding:1px 5px;border-radius:4px;font-size:14px;
+ font-family:Consolas,Monaco,monospace}
+pre{background:#f7f7f5;border:1px solid var(--line);border-radius:8px;padding:14px;
+ overflow:auto;font-size:13px;line-height:1.6;
+ font-family:Consolas,Monaco,"Microsoft YaHei",monospace}
+pre code{background:none;padding:0}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+ul,ol{padding-left:26px}
+li{margin:4px 0}
+strong{color:#000}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+#TOC{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:18px 26px;margin:28px 0 40px}
+#TOC>ul{list-style:none;padding-left:4px}
+#TOC ul{list-style:none;padding-left:18px}
+#TOC li{margin:3px 0}
+#TOC>ul>li>a{font-weight:600}
+.header-note{color:var(--muted);font-size:13px;text-align:center;margin-top:-8px}
+.ts-nav{position:sticky;top:0;z-index:99;display:flex;flex-wrap:wrap;gap:14px;
+ padding:9px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+ border-bottom:1px solid #e2e2e2;font-size:13.5px}
+.ts-nav a{color:var(--blue);text-decoration:none}
+.ts-nav a:hover{text-decoration:underline}
+.ts-nav .cur{color:#111;font-weight:600}
+.badge{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12.5px;
+ background:#eef3fb;color:#1a56b3;border:1px solid #d5e2f5;margin-right:6px}
+.warn{background:#fff8f6;border-left-color:#c62828}
+.tip{background:#f2faf4;border-left-color:#2e7d32}
+.q{color:#6b5b3e;font-style:normal}
+@media print{body{background:#fff}.wrap{box-shadow:none;max-width:none;padding:0}
+ .ts-nav{display:none}h1{page-break-before:always}h1:first-of-type{page-break-before:auto}}
+
+.ktab td{vertical-align:top}
+.kfig{width:34%}
+.kfig img{width:100%;max-width:340px;border:1px solid #eee;border-radius:6px;background:#fff}
+.kname{font-weight:600;font-size:15.5px;color:#111;margin-bottom:6px}
+.klook{font-size:13.5px;color:#555;line-height:1.65}
+.kmean{font-size:14.5px;margin-bottom:6px}
+.kuse{font-size:13.5px;color:#666;line-height:1.65}
+@media (max-width:640px){.ktab,.ktab tbody,.ktab tr,.ktab td{display:block;width:100%}
+ .ktab th{display:none}.ktab tr{border-bottom:2px solid #eee;padding-bottom:10px}
+ .kfig img{max-width:100%}}
+</style></head><body>
+<div class="ts-nav">
+<a href="./index.html">知识树</a>
+<a href="./signals.html" class="cur">信号图解</a>
+<a href="./glossary.html">术语速查</a>
+<a href="./workflow.html">每日流程</a>
+<a href="/">← 蓝海小站</a>
+</div>
+<div class="wrap">
+
+<h1>K线信号图解</h1>
+<p class="header-note">每个形态一张示意图 + 具体长相 + 含义 + 威廉怎么用</p>
+
+<blockquote>
+<p><strong>看图说明：</strong>灰色 = 前面的走势（只作背景），红色 = 阳线（收盘&gt;开盘），绿色 = 阴线（收盘&lt;开盘）。<strong>示意图是"标准形状"，真实 K 线不会这么标准</strong>——判断时要看的是<strong>形状 + 位置</strong>，同样一根锤子，在低位叫"探底"，在高位叫"上吊"，含义完全相反。</p>
+</blockquote>
+
+<h2 id="how">先记住三条判定原则</h2>
+<table>
+<tr><th>原则</th><th>说明</th></tr>
+<tr><td><strong>① 先看位置</strong></td><td>同一个形状，出现在高位还是低位，含义相反。锤子 vs 上吊、流星 vs 探底，区别只在位置。</td></tr>
+<tr><td><strong>② 再看量能</strong></td><td>缩量 = 无效 K 线（可以反包）；放量 = 有效 K 线（开盘价变成压力/支撑）。<strong>这条比形状更重要</strong>。</td></tr>
+<tr><td><strong>③ 最后看级别</strong></td><td>日线上的"小十字"在 60 分钟上可能是根大阴线。他主要看日线，但会用 60/120 分钟找"瑕疵"。</td></tr>
+</table>
+
+<h2 id="single">单 K 形态（8 个）</h2>
+<p>单根 K 线只反映<strong>一天</strong>的多空力量对比。单 K 的信号最弱，通常只作"预警"或"提示"，要结合后面的 K 线确认。</p>
+
+<table class="ktab">
+<tr><th style="width:34%">长什么样</th><th style="width:24%">名称 / 具体长相</th><th>含义 / 他的用法</th></tr>
+<tr><td class="kfig"><img src="./img/k/doji.png" alt="十字星 Doji" loading="lazy"></td><td><div class="kname">十字星 Doji</div><div class="klook">开盘价 ≈ 收盘价，实体缩成一条横线，上下都有影线。</div></td><td><div class="kmean">多空力量平衡，<strong>方向未定</strong>。</div><div class="kuse">他常说“十字星不用我多说了，选方向”。<strong>缩量十字偏多</strong>（卖压小），放量十字要小心。</div></td></tr><tr><td class="kfig"><img src="./img/k/hammer.png" alt="锤子线 / 探底线" loading="lazy"></td><td><div class="kname">锤子线 / 探底线</div><div class="klook">实体很小且位于<strong>顶部</strong>，下影线 ≥ 实体 2 倍，几乎没有上影。出现在<strong>下跌末端</strong>。</div></td><td><div class="kmean">下方有买盘承接，<strong>止跌</strong>信号。</div><div class="kuse">他 11-25 收评期待的就是“探底长脚十字星”；11-26 真的出现后他说“尾盘我干了”。</div></td></tr><tr><td class="kfig"><img src="./img/k/hanging.png" alt="上吊线 / 吊颈线" loading="lazy"></td><td><div class="kname">上吊线 / 吊颈线</div><div class="klook">形状与锤子<strong>完全相同</strong>（小实体 + 长下影），但出现在<strong>上涨末端 / 高位</strong>。</div></td><td><div class="kmean"><strong>见顶预警</strong>：上冲后被砸回，抛压开始出现。</div><div class="kuse">他说过“宇宙第一今天吊颈线，明天收阴基本银行要走一波回调了”（11-17）。</div></td></tr><tr><td class="kfig"><img src="./img/k/shooting.png" alt="流星线" loading="lazy"></td><td><div class="kname">流星线</div><div class="klook">实体很小且位于<strong>底部</strong>，上影线 ≥ 实体 2 倍，几乎没有下影。出现在<strong>上涨末端</strong>。</div></td><td><div class="kmean"><strong>滞涨</strong>：冲高被砸回，上涨动能衰竭。</div><div class="kuse">但<strong>缩量流星</strong>反而是“仙人指路”（洗盘），要看量能分辨。</div></td></tr><tr><td class="kfig"><img src="./img/k/spinning.png" alt="纺锤线" loading="lazy"></td><td><div class="kname">纺锤线</div><div class="klook">小实体，上下影线<strong>都较长且接近等长</strong>。</div></td><td><div class="kmean"><strong>多空拉锯</strong>，犹豫，方向不明。</div><div class="kuse">他 12-07 说“这个阴十字不标准，我看纺锤线，不过是缩量的，随时反包”。</div></td></tr><tr><td class="kfig"><img src="./img/k/southern.png" alt="南方十字" loading="lazy"></td><td><div class="kname">南方十字</div><div class="klook">下跌过程中出现的十字星，通常带<strong>较长下影</strong>。</div></td><td><div class="kmean"><strong>下跌动能衰竭</strong>，偏多信号。</div><div class="kuse">他的原话：“下跌过程的偏多只是偏多，确实可以向上反弹回补缺口，但是不能说它直接见底。”</div></td></tr><tr><td class="kfig"><img src="./img/k/marubozu.png" alt="光头光脚大阳线" loading="lazy"></td><td><div class="kname">光头光脚大阳线</div><div class="klook"><strong>无上下影</strong>：开盘即最低，收盘即最高，实体很长。</div></td><td><div class="kmean"><strong>最强攻击形态</strong>，多方完全掌控。</div><div class="kuse">他的口径：<strong>“1%以上就算大阳线”</strong>。大阳之后看能否补量。</div></td></tr><tr><td class="kfig"><img src="./img/k/invT.png" alt="倒 T 字线" loading="lazy"></td><td><div class="kname">倒 T 字线</div><div class="klook">开盘 = 收盘 = 最低，只有一根<strong>长上影</strong>。</div></td><td><div class="kmean"><strong>冲高全部回落</strong>，弱势。</div><div class="kuse">出现在高位是明确的见顶；出现在低位是试盘。</div></td></tr>
+</table>
+
+<h2 id="double">双 K 形态（8 个）</h2>
+<p>两根 K 线的组合比单 K 可靠，因为它体现了<strong>力量的转换</strong>（谁夺回了主动）。</p>
+
+<table class="ktab">
+<tr><th style="width:34%">长什么样</th><th style="width:24%">名称 / 具体长相</th><th>含义 / 他的用法</th></tr>
+<tr><td class="kfig"><img src="./img/k/engulf-bull.png" alt="阳包阴（多头吞噬）" loading="lazy"></td><td><div class="kname">阳包阴（多头吞噬）</div><div class="klook">第一根阴线，第二根阳线，<strong>阳线实体完全包住阴线实体</strong>（不只是影线）。</div></td><td><div class="kmean">买方完全夺回主动，<strong>确认买讯</strong>。</div><div class="kuse">他 11-05 说“正常表达昨天的多方吞噬的确认买讯（收涨收成外侧三日翻红的续涨信号）”。</div></td></tr><tr><td class="kfig"><img src="./img/k/engulf-bear.png" alt="阴包阳（空头吞噬）" loading="lazy"></td><td><div class="kname">阴包阳（空头吞噬）</div><div class="klook">第一根阳线，第二根阴线，<strong>阴线实体完全包住阳线实体</strong>。</div></td><td><div class="kmean">卖方反攻成功，<strong>确认卖讯</strong>。</div><div class="kuse">他 08-13 说“日线这样子算是阴线吞噬的确认卖讯，既然是确认卖讯，分时还有新低的”。</div></td></tr><tr><td class="kfig"><img src="./img/k/harami.png" alt="孕线（内困）" loading="lazy"></td><td><div class="kname">孕线（内困）</div><div class="klook">第二根 K 线实体<strong>完全落在第一根实体内</strong>，且方向相反。</div></td><td><div class="kmean"><strong>动能收敛</strong>，盘整蓄势，等方向选择。</div><div class="kuse">他常提“多头孕育线”——孕线出现在低位偏多。</div></td></tr><tr><td class="kfig"><img src="./img/k/darkcloud.png" alt="覆盖线（乌云盖顶）" loading="lazy"></td><td><div class="kname">覆盖线（乌云盖顶）</div><div class="klook">第一根阳线；第二根<strong>高开</strong>，但收盘<strong>跌到第一根阳线实体一半以下</strong>。</div></td><td><div class="kmean"><strong>上攻失败</strong>，预警信号；隔日收涨可以化解。</div><div class="kuse">他说“双k覆盖线一般预警，正常还要继续反弹”——预警不等于立即转空。</div></td></tr><tr><td class="kfig"><img src="./img/k/piercing.png" alt="贯穿线" loading="lazy"></td><td><div class="kname">贯穿线</div><div class="klook">第一根阴线；第二根<strong>低开</strong>，但收盘<strong>涨到第一根阴线实体一半以上</strong>。</div></td><td><div class="kmean"><strong>下方承接强</strong>，偏多。</div><div class="kuse">他 10-25 提到“尾盘集合竞价拉上了贯穿线”——贯穿线可以靠尾盘拉出来。</div></td></tr><tr><td class="kfig"><img src="./img/k/onneck.png" alt="颈上线 On-Neck" loading="lazy"></td><td><div class="kname">颈上线 On-Neck</div><div class="klook">下跌中：第一根大阴线，第二根<strong>小阳线</strong>，收盘<strong>≈ 第一根阴线的最低价</strong>。</div></td><td><div class="kmean"><strong>弱势寻底</strong>，反弹无力，还要跌。</div><div class="kuse">他 10-23 说“容易收假阳线的颈上线或者颈内线弱势寻底信号”。</div></td></tr><tr><td class="kfig"><img src="./img/k/inneck.png" alt="颈内线 In-Neck" loading="lazy"></td><td><div class="kname">颈内线 In-Neck</div><div class="klook">下跌中：第一根大阴线，第二根小阳线，收盘<strong>只略高于第一根阴线的收盘价</strong>。</div></td><td><div class="kmean">同样<strong>弱势寻底</strong>，续跌。</div><div class="kuse">两者区别只在第二根收盘的位置，含义几乎一样。</div></td></tr><tr><td class="kfig"><img src="./img/k/fantuo.png" alt="下降反拖线" loading="lazy"></td><td><div class="kname">下降反拖线</div><div class="klook">下跌中：第一根阴线；第二根低开<strong>反抽</strong>，但收盘<strong>没收复第一根的开盘价</strong>。</div></td><td><div class="kmean"><strong>反抽是假的</strong>，原趋势延续，还要破新低。</div><div class="kuse">他的招牌规则：“反拖线必表达”——必须跌破它的最低点，结构才算完成。<strong>例：11-20 的 3500.88</strong>。</div></td></tr>
+</table>
+
+<h2 id="triple">三 K 形态（7 个）</h2>
+<p>三根 K 线能体现一个<strong>完整的小过程</strong>（如"下杀 → 止跌 → 反攻"），是三组里可靠性最高的。</p>
+
+<table class="ktab">
+<tr><th style="width:34%">长什么样</th><th style="width:24%">名称 / 具体长相</th><th>含义 / 他的用法</th></tr>
+<tr><td class="kfig"><img src="./img/k/red3.png" alt="红三兵" loading="lazy"></td><td><div class="kname">红三兵</div><div class="klook">连续<strong>三根阳线</strong>，每根收盘价高于前一根，逐日创新高。</div></td><td><div class="kmean">上涨趋势确认，<strong>续涨</strong>。</div><div class="kuse">他 08-06 说“因为今天是低开的，红三兵是没了”——低开会破坏这个形态。</div></td></tr><tr><td class="kfig"><img src="./img/k/rise3.png" alt="上升三法" loading="lazy"></td><td><div class="kname">上升三法</div><div class="klook">一根<strong>大阳线</strong> + 三根<strong>小阴线回调</strong>（不跌破大阳最低点）+ 一根<strong>大阳线创新高</strong>。</div></td><td><div class="kmean">上涨中继，<strong>续涨</strong>结构。</div><div class="kuse">他 12-06 周评：“这里上升三法结构还没破，可能需要多震荡几天”。</div></td></tr><tr><td class="kfig"><img src="./img/k/fall3.png" alt="下降三法" loading="lazy"></td><td><div class="kname">下降三法</div><div class="klook">一根<strong>大阴线</strong> + 三根<strong>小阳线反弹</strong>（不突破大阴最高点）+ 一根<strong>大阴线创新低</strong>。</div></td><td><div class="kmean">下跌中继，<strong>续跌</strong>结构。</div><div class="kuse">他 11-25 说“收缩量大阴线，有下降三法之嫌，正常要有新低”。</div></td></tr><tr><td class="kfig"><img src="./img/k/morning.png" alt="晨星" loading="lazy"></td><td><div class="kname">晨星</div><div class="klook">大阴线 → <strong>小实体</strong>（通常跳空低开）→ 大阳线（收回到第一根实体内）。</div></td><td><div class="kmean"><strong>底部反转</strong>，可靠性较高。</div><div class="kuse">他 11-25 期待“明日高开高走就可以收出晨星的典型买讯了”——但没出现。</div></td></tr><tr><td class="kfig"><img src="./img/k/evening.png" alt="黄昏星" loading="lazy"></td><td><div class="kname">黄昏星</div><div class="klook">大阳线 → 小实体（通常跳空高开）→ 大阴线。</div></td><td><div class="kmean"><strong>顶部反转</strong>。</div><div class="kuse">晨星的镜像，出现在上涨末端。</div></td></tr><tr><td class="kfig"><img src="./img/k/outside3.png" alt="外侧三日翻红" loading="lazy"></td><td><div class="kname">外侧三日翻红</div><div class="klook">阳线 → 阴线（<strong>跌破</strong>前一根低点）→ 阳线（<strong>收复</strong>失地并创新高）。</div></td><td><div class="kmean">洗盘结束，<strong>续涨</strong>。</div><div class="kuse">他 11-24 说“3k是外侧三日翻红续涨信号”。</div></td></tr><tr><td class="kfig"><img src="./img/k/lastengulf.png" alt="最后吞噬底" loading="lazy"></td><td><div class="kname">最后吞噬底</div><div class="klook">下跌末端，阴线之后一根阳线<strong>完全吞没</strong>前阴。</div></td><td><div class="kmean"><strong>底部偏多</strong>信号。</div><div class="kuse">他 11-18 说“双k有最后吞噬底的偏多之意，意思是随时可以起来”。</div></td></tr>
+</table>
+
+<h2 id="combo">组合形态（多根 K 线）</h2>
+<table>
+<tr><th>名称</th><th>长什么样</th><th>含义</th></tr>
+<tr><td><strong>岛形反转</strong></td><td>先跳空向下、走一段、再跳空向上（或反向），中间那段像被水隔开的"孤岛"</td><td>大级别反转信号。他长期期待但多次落空，自评"3995那个缺口太有迷惑性了"</td></tr>
+<tr><td><strong>菱形底</strong></td><td>先杀多头 → 轧空 → 再杀多头 → 拉升</td><td>比 W 底更彻底的洗盘结构</td></tr>
+<tr><td><strong>头肩底</strong></td><td>左肩 → 头（最低）→ 右肩</td><td>探底后成型，右肩是最后买点</td></tr>
+<tr><td><strong>钻石底</strong></td><td>多年一遇的大级别底部形态</td><td>他 11-16 认为当时正在形成</td></tr>
+<tr><td><strong>上升/下降三法</strong></td><td>见上方三 K</td><td>中继结构</td></tr>
+</table>
+
+<h2 id="trap">最容易搞混的四组</h2>
+<table>
+<tr><th>容易混</th><th>区别</th></tr>
+<tr><td><strong>锤子 vs 上吊</strong></td><td>形状完全相同（小实体+长下影），<strong>低位叫锤子（止跌），高位叫上吊（见顶）</strong></td></tr>
+<tr><td><strong>流星 vs 探底</strong></td><td>流星是长上影（冲高回落），探底是长下影（下探回升），方向相反</td></tr>
+<tr><td><strong>吞噬 vs 孕线</strong></td><td>吞噬是"后一根包住前一根"（力量压倒），孕线是"后一根被前一根包住"（力量收敛）</td></tr>
+<tr><td><strong>覆盖线 vs 贯穿线</strong></td><td>覆盖线是<strong>高开低走</strong>跌破前阳一半（看跌）；贯穿线是<strong>低开高走</strong>涨过前阴一半（看涨）</td></tr>
+</table>
+
+<h2 id="note">三个必须提醒的地方</h2>
+
+<blockquote class="warn">
+<p><strong>① 形态只是"语言"，不是"结论"。</strong>他自己都说："下跌过程的偏多信号只是偏多，完全可以不表达"——意思是底部信号出现了，市场完全可以不理它继续跌。</p>
+</blockquote>
+
+<blockquote class="warn">
+<p><strong>② "反拖线"不是反转信号。</strong>它是<strong>趋势中继</strong>的陷阱：反抽/回踩是假的，原趋势还要继续。这是最容易读反的一个。</p>
+</blockquote>
+
+<blockquote class="warn">
+<p><strong>③ 他的判断里，量能 > 形态。</strong>形态告诉你"可能发生什么"，量能告诉你"这个信号算不算数"。所以每看到一个形态，先问：这根 K 线是缩量还是放量？</p>
+</blockquote>
+
+<h2 id="next">下一步</h2>
+<ul>
+<li>形态认完了 → 回 <a href="./index.html#l2">知识树 · 第 2 层量价关系</a>，学"什么信号算数"</li>
+<li>想看具体数字怎么来 → <a href="./index.html#l6">第 6 层时间与空间</a></li>
+<li>想练手 → <a href="./workflow.html">每日流程</a> 里的打分卡</li>
+</ul>
+
+</div>
+</body></html>
